@@ -11,7 +11,7 @@ Todavía no está en la tienda de Chrome, así que hay que cargarla a mano (es u
 1. Arriba de todo en esta página: botón verde **Code** → **Download ZIP**, y lo descomprimís.
 2. En Chrome entrá a `chrome://extensions`
 3. Prendé el **Modo de desarrollador** (arriba a la derecha)
-4. **Cargar descomprimida** → elegís la carpeta que descomprimiste
+4. **Cargar descomprimida** → elegís la carpeta donde está el archivo `manifest.json`. Ojo que al descomprimir Windows suele meter una carpeta adentro de otra, tenés que elegir la de adentro.
 5. Fijá la lunita en la barra para tenerla a mano
 
 ## Cómo se usa
