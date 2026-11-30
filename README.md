@@ -1,39 +1,32 @@
-# Modo Oscuro en Todas Partes
+# modo-oscuro 🌙
 
-Extensión de Chrome (Manifest V3) que aplica un tema oscuro a cualquier sitio web.
+Me cansé de que me quemen los ojos las páginas blancas a la noche, así que armé esta extensión para Chrome que pone en modo oscuro cualquier sitio.
 
-## Funciones
-- **Oscurece cualquier sitio**: invierte los colores de la página y vuelve a invertir imágenes, videos, canvas e iframes para que conserven sus colores reales.
-- **Interruptor por sitio**: cada sitio puede tener su propia excepción, que tiene prioridad sobre el global.
-- **Interruptor global**: enciende o apaga el modo oscuro en todos los sitios.
-- **Atajos de teclado**:
-  - `Alt+Shift+D`: activar/desactivar en este sitio
-  - `Alt+Shift+G`: activar/desactivar en todos los sitios
-  - "Activar en este sitio" y "Desactivar en este sitio" se pueden asignar en `chrome://extensions/shortcuts`
-- **Brillo y contraste** ajustables.
-- **Respeta los sitios que ya son oscuros** (detecta el color de fondo y no los invierte, salvo que fuerces el sitio).
-- Insignia **OFF** en el ícono cuando el sitio actual no está oscurecido.
-- La configuración se sincroniza entre tus dispositivos con `chrome.storage.sync`.
+Las fotos y los videos se siguen viendo con sus colores normales, y si una página ya es oscura la deja como está.
 
-## Instalación (modo desarrollador)
-1. Descomprimí el .zip.
-2. Abrí `chrome://extensions`.
-3. Activá **Modo de desarrollador** (arriba a la derecha).
-4. Hacé clic en **Cargar descomprimida** y elegí la carpeta `modo-oscuro`.
-5. Fijá el ícono de la luna en la barra de herramientas.
+## Cómo instalarla
 
-> Chrome no permite que las extensiones modifiquen páginas internas (`chrome://`, Chrome Web Store, etc.).
+Todavía no está en la tienda de Chrome, así que hay que cargarla a mano (es un minuto):
 
-## Archivos
-| Archivo | Qué hace |
-|---|---|
-| `manifest.json` | Permisos, content script, popup y atajos |
-| `content.js` | Inyecta el CSS de modo oscuro en cada página al instante (`document_start`) para evitar el destello blanco |
-| `background.js` | Atajos de teclado e insignia del ícono |
-| `popup.html` / `popup.js` | Interfaz con los interruptores y controles |
-| `shared.js` | Valores por defecto y lógica compartida |
+1. Arriba de todo en esta página: botón verde **Code** → **Download ZIP**, y lo descomprimís.
+2. En Chrome entrá a `chrome://extensions`
+3. Prendé el **Modo de desarrollador** (arriba a la derecha)
+4. **Cargar descomprimida** → elegís la carpeta que descomprimiste
+5. Fijá la lunita en la barra para tenerla a mano
 
-## Publicar en Chrome Web Store
-1. Creá una cuenta de desarrollador en https://chrome.google.com/webstore/devconsole (pago único).
-2. Subí el .zip (con `manifest.json` en la raíz).
-3. Completá la ficha: capturas de 1280×800, descripción y política de privacidad (esta extensión no recopila datos).
+## Cómo se usa
+
+Tocando la luna podés apagarla solo en la página en la que estás, o en todas. También podés subir o bajar el brillo y el contraste si te queda muy oscuro.
+
+Atajos:
+- `Alt+Shift+D` → prende/apaga en la página actual
+- `Alt+Shift+G` → prende/apaga en todas
+
+Si querés cambiar las teclas, se hace desde `chrome://extensions/shortcuts`.
+
+## Cosas que no anda
+
+- En las páginas internas de Chrome (`chrome://...`) y en la tienda de Chrome no funciona, eso lo bloquea Chrome.
+- En algunos sitios los logos o algún color pueden quedar medio raros. Si te pasa, apagala para ese sitio y listo.
+
+Cualquier cosa que no ande, avisame.
