@@ -24,7 +24,7 @@ Atajos:
 
 Si querés cambiar las teclas, se hace desde `chrome://extensions/shortcuts`.
 
-## Cosas que no anda
+## Cosas que no andan
 
 - En las páginas internas de Chrome (`chrome://...`) y en la tienda de Chrome no funciona, eso lo bloquea Chrome.
 - En algunos sitios los logos o algún color pueden quedar medio raros. Si te pasa, apagala para ese sitio y listo.
