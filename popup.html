@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --bg:#1c1d24; --card:#262833; --text:#e8e8ee; --muted:#9a9cab; --accent:#f5c850; }
+    * { box-sizing: border-box; }
+    body { margin:0; width:300px; background:var(--bg); color:var(--text);
+           font:13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { display:flex; align-items:center; gap:8px; padding:14px 16px 10px; }
+    header img { width:22px; height:22px; }
+    header h1 { font-size:15px; margin:0; font-weight:600; }
+    section { background:var(--card); margin:0 12px 10px; border-radius:10px; padding:12px 14px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .row + .row { margin-top:10px; }
+    .label small { display:block; color:var(--muted); font-size:11px; word-break:break-all; }
+    .switch { position:relative; width:38px; height:22px; flex:none; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider { position:absolute; inset:0; background:#444757; border-radius:22px; cursor:pointer; transition:.2s; }
+    .slider::before { content:""; position:absolute; width:16px; height:16px; left:3px; top:3px;
+                      background:#fff; border-radius:50%; transition:.2s; }
+    input:checked + .slider { background:var(--accent); }
+    input:checked + .slider::before { transform:translateX(16px); background:#1c1d24; }
+    input:disabled + .slider { opacity:.4; cursor:not-allowed; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    .range-head { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+    .note { color:var(--muted); font-size:11px; margin-top:8px; }
+    footer { display:flex; justify-content:space-between; padding:2px 16px 14px; }
+    button.link { background:none; border:none; color:var(--accent); cursor:pointer; padding:0; font:inherit; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>Modo oscuro</h1>
+  </header>
+
+  <section>
+    <div class="row">
+      <div class="label">Este sitio<small id="host">—</small></div>
+      <label class="switch"><input type="checkbox" id="site"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Todos los sitios<small>Interruptor global</small></div>
+      <label class="switch"><input type="checkbox" id="global"><span class="slider"></span></label>
+    </div>
+    <div class="note" id="note" hidden></div>
+  </section>
+
+  <section>
+    <div class="range-head"><span>Brillo</span><span id="bVal"></span></div>
+    <input type="range" id="brightness" min="50" max="150" step="5">
+    <div class="range-head" style="margin-top:8px"><span>Contraste</span><span id="cVal"></span></div>
+    <input type="range" id="contrast" min="50" max="150" step="5">
+    <div class="row" style="margin-top:10px">
+      <div class="label">Respetar sitios ya oscuros<small>No invierte páginas con fondo oscuro</small></div>
+      <label class="switch"><input type="checkbox" id="skipDark"><span class="slider"></span></label>
+    </div>
+  </section>
+
+  <footer>
+    <button class="link" id="shortcuts">Atajos de teclado</button>
+    <button class="link" id="reset">Restablecer</button>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
